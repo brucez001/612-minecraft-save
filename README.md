@@ -1,9 +1,34 @@
-# 612-minecraft-save
+# 612 Minecraft 存档
 
-1. Have `git` installed on your computer
-2. Clone the repo under `.minecraft\saves`
+当前联机家园为 **612 家园 · 新天地 26.4.1**，使用 Minecraft Java 版 26.4.1，生存模式，困难难度。主宅在 `138 91 9` 附近。
 
-To download/sync, double click the file `download.bat`
+| 目录 | 用途 |
+| --- | --- |
+| `612-26.4.1` | 当前世界，上传和下载脚本只同步这个目录 |
+| `slave_1` | 原始世界归档，保留原有版本 |
 
-To upload, double click the file `upload.bat`
+## 首次使用
+
+在 Windows 上安装 Git for Windows，打开 PowerShell，运行以下命令。
+
+```powershell
+Set-Location "$env:APPDATA\.minecraft\saves"
+git clone https://github.com/brucez001/612-minecraft-save.git
+```
+
+已有仓库的玩家可以在仓库目录运行 `git pull --ff-only` 更新脚本。若 Git 报告本地修改，请先备份并处理修改。上传需要 GitHub 写入权限，首次提交前请配置自己的 Git 用户名和邮箱。
+
+## 接力游玩
+
+1. 和队友确认上一个人已上传且无人正在游玩。先保存并退出世界。
+2. 双击仓库里的 **↓ download.bat**。成功后启动 26.4.1，选择 **612 家园 · 新天地 26.4.1**。
+3. 结束后保存并退出世界，双击 **↑ upload.bat**。确认上传成功再通知队友。
+
+仓库和实际游玩的 `612-26.4.1` 文件夹并排放在 `saves` 下。下载会替换实际游玩目录，上传会同步新增、修改和删除的文件。两者都会保留替换前的副本。脚本不会合并两个人各自游玩的进度。若提示远端有更新，先另存本地进度，再和队友决定采用哪一份。
+
+## 恢复备份
+
+退出世界后，在仓库内打开 `.git\world-backups`，按时间选择备份。以 `-play` 结尾的是下载前的本地世界，以 `-repo` 结尾的是上传前的仓库副本。将需要的备份复制到 `saves` 下的空目录即可单独打开。备份只保存在本机，定期检查磁盘空间。
+
+若要单独游玩旧世界，复制仓库中的 `slave_1` 到 `saves` 下一个未占用的目录。不要覆盖已有的本地世界。
 
