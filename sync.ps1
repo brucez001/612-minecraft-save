@@ -2,7 +2,7 @@
 param([Parameter(Mandatory)][ValidateSet('upload','download')][string]$Action)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$world = '612-26.4.1'
+$world = '612-26.4.1-compact'
 $repo = $PSScriptRoot
 $play = Join-Path (Split-Path -Parent $repo) $world
 $tracked = Join-Path $repo $world
